@@ -1,0 +1,2 @@
+# LST
+Latin square task
