@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>USYD Cognitive Flexibility</title>
+
+      <!-- Load jsPsych and jquery-->
+        <script src="https://unpkg.com/jspsych@7.2.1"></script>
+        <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
+        <script src='https://cdnjs.cloudflare.com/ajax/libs/foundation/5.5.2/js/foundation.min.js'></script>
+        <link href="https://unpkg.com/jspsych@7.2.3/css/jspsych.css" rel="stylesheet" type="text/css" />
+        
+
+      <!-- Load jsPsych plugins-->
+        <script src="https://unpkg.com/@jspsych/plugin-instructions@1.0.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@1.0.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-html-button-response@1.0.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-survey-text@1.0.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-external-html@1.0.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-preload@1.0.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-call-function"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-fullscreen@1.0.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-survey-html-form@1.0.0"></script>
+      
+      <!-- Load the global environment-->
+        <script src="global-env.js"></script>
+
+      <!-- Load custom plugins from directory-->
+
+
+
+
+  </head>
+  <body></body>
+  <script>
+
+
+
+//////////////////////////////////
+//         Gloabl Settings      //
+//////////////////////////////////
+
+// Initalise jsPsych
+const jsPsych = initJsPsych({
+  on_finish: function(data) {
+   window.location = redirect_link
+ }
+})
+
+
+// Settings
+const redirect_link ="https://app.prolific.co/submissions/complete?cc=XXXXXXX"
+
+
+
+// Capture any url paramaters
+const PROLIFIC_PID = jsPsych.data.getURLVariable('PROLIFIC_PID');
+
+
+
+//////////////////////////////////
+
+
+var items = {
+  stimulus: [
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item01-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item02-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item05-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item06-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item07-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item09-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item10-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item11-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item13-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item15-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item16-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item17-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item19-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item20-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item21-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item22-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item24-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item25-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item26-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item29-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item31-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item32-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item33-ro.png"></img>',
+'<img style = "height: 500px; padding-bottom: 30px;" src = "Stimuli/item34-ro.png"></img>'
+]}
+
+
+
+ const lst_trial = {
+  timeline: [
+    {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: `<p style = "font-size: 140pt;">+</p>`,
+      trial_duration: 1000,
+      choices: "NO_KEYS"
+    },
+    {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: jsPsych.timelineVariable('stimulus'),
+      trial_duration: 5000,
+      choices: "NO_KEYS"
+  },
+    {
+      type: jsPsychHtmlButtonResponse,
+      stimulus: "",
+      trial_duration: 5000,
+      choices: ['<img style = "height: 100px;" src = "img/circle_option.jpg"></img>','<img style = "height: 100px;" src = "img/cross_option.jpg"></img>','<img style = "height: 100px;" src = "img/square_option.jpg"></img>','<img style = "height: 100px;" src = "img/triangle_option.jpg"></img>']
+  }],
+  timeline_variables: jsPsych.randomization.factorial(items, 1),
+  }
+
+
+
+
+//////////////////////////////////
+  // INSTRUCTIONS
+
+var instructions = {
+  type: jsPsychInstructions,
+  show_clickable_nav: true,
+  button_label_next: "Continue",
+  allow_backward: false,
+  pages: [`<div style = "margin-left: 10%; text-align: left; width: 70%; "><h1>Latin Square task</h1><h3>Instructions</h3><p style = "font-size: 18pt;">In this task, you will be given a series of matrices with some shapes in them. Some of the cells in the matrix will be empty. Your task is to determine what shape should fill one of the empty cells. The cell to be solved is marked with a question mark '?'. Select your responses from the options provided.<br><br>There is only one rule that you need to know: in all the matrices, one instance of each shape must be in each row AND each column. This rule will become clearer if we work through some examples.</p></div`, 
+    `<div style = "margin-left: 10%; font-size: 18pt; text-align: left; width: 70%; "><strong>Prctice 1:</strong> Consider the practice row below.<br><br><img style = "height: 300px;" src = "img/pracRow.png"></img><br><br>The possible values are given below the problem. They are circle, square, and triangle. The cell with the question mark '?' is cell B1. What shape should be in B1? This item is very easy. Since A1 is a circle and C1 is a triangle, B1 must be a square, since the rule states that <i>each row must have one of each possible shape.</i></div>`,
+`<div style = "margin-left: 10%; font-size: 18pt; text-align: left; width: 70%; "><strong>Practice 2:</strong><p>Consider another practice example.<br><br><img style = "height: 500px; width: 550px;" src = "img/Prac1.png"></img><br><br>Your task is to determine which shape should go in the cell containing <strong>?</strong>. In this case, the cell with the question mark is C2. Think about what the correct shape from the response options might be, then click the Continue button to see the answer.</p><p style = "color: red;">Remember: only one instance of each shape (cross, circle, square, triangle) can be in each row and each column.</p></div>`,
+`<div style = "margin-left: 10%; font-size: 18pt; text-align: left; width: 70%; "><strong>Practice 2; Answer</strong><br><br><img style = "height: 500px; width: 550px;" src = "img/Prac2.png"></img><br><br>In this case, there is not enough information in row 2 or column C alone to determine the shape in C2. However, we can still determine its shape by looking at other rows and columns. Since A1 is a circle and B1 is a triangle, C1 must be a square. Keep this in mind. Similarly, C3 must contain a circle since A3 has a triangle and B3 has a square.Now if C1 is a square and C3 is a circle, then C2 must be a triangle.</div>`,
+`<div style = "margin-left: 10%; font-size: 18pt; text-align: left; width: 70%; "><strong>Practice 3:</strong><br><br><img style = "height: 500px; width: 550px;" src = "img/Prac3.png"></img><br><br>Now consider this problem. <br>This one is a bit more difficult but can be solved with the same principle: Each row and column must have only one instance of each shape. For instance, this means that like column A, row 1 must also have one of each possible shape. Your task is to determine which shape should go in the cell containing the ?. In this case, the cell is C2. Think about what the correct shape might be from the response options, then click Continue to see the answer.</div>`,
+`<div style = "margin-left: 10%; font-size: 18pt; text-align: left; width: 70%; "><strong>Prctice 3: ANSWER</strong><br><br><img style = "height: 500px; width: 550px;" src = "img/Prac4.png"></img><br><br>In this case, the correct choice is circle. Column C already contains a cross and a triangle, so we know that C2 must be either a circle or square.But row 2 already contains a square, so the only option left is circle. This corresponds to the circle that you would click in the response options.</div>`,
+`<h2>Test Instructions</h2><div style = "margin-left: 10%; font-size: 18pt; text-align: left; width: 70%; "><p>In the test, a cue like below will be presented in the middle of the screen, for a brief moment</p><p style = "font-size: 42pt; text-align: center;">+</p><p>The problem will then be presented.</p><p style = "color: red;">You will have <strong>only 5 seconds<strong> to study the item to determine the target cell.</strong></p><p>The response options will then be presented. You should aim to respond as accurately as possible. After choosing your response, you will rate how likely you think your answer was correct. Click Continue to begin...</p></div>`
+    ]
+}
+
+
+
+
+
+
+
+
+
+
+  // Run the timeline
+  jsPsych.run([ instructions, lst_trial, save_trial, save_screen]);
+
+
+
+
+
+  </script>
+</html>
